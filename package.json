@@ -1,12 +1,34 @@
 {
-  "name": "code",
+  "name": "distributed-task-queue",
   "version": "1.0.0",
-  "description": "distributed task queue system",
-  "license": "ISC",
-  "author": "",
-  "type": "commonjs",
-  "main": "index.js",
+  "description": "Distributed task queue system for processing stock price requests",
+  "main": "src/gateway/app.js",
+  "type": "module",
   "scripts": {
+    "start:gateway": "node src/gateway/app.js",
+    "start:clients": "node src/client/clientSimulator.js",
+    "dev:gateway": "nodemon src/gateway/app.js",
+    "dev:clients": "nodemon src/client/clientSimulator.js",
     "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "task-queue",
+    "rabbitmq",
+    "distributed-systems",
+    "stock-prices"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "amqplib": "^0.10.3",
+    "axios": "^1.6.5",
+    "dotenv": "^16.3.1",
+    "joi": "^17.11.0",
+    "winston": "^3.11.0",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
   }
 }
