@@ -152,12 +152,11 @@ const main = async () => {
   await simulator.runSimulation();
 };
 
-// Run if this is the main module
-if (import.meta.url === `file://${process.argv[1]}`) {
-  main().catch(error => {
-    logger.error(`Fatal error: ${error.message}`);
-    process.exit(1);
-  });
-}
+// Run the main function
+main().catch(error => {
+  console.error(`Fatal error: ${error.message}`);
+  console.error(error.stack);
+  process.exit(1);
+});
 
 export default ClientSimulator;
