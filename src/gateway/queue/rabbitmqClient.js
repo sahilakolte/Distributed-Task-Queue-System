@@ -23,13 +23,9 @@ class RabbitMQClient {
       this.connection = await amqp.connect(settings.rabbitmq.url);
       this.channel = await this.connection.createChannel();
 
-      // Declare queue (idempotent operation)
+      // Declare queue with minimal options to avoid conflicts
       await this.channel.assertQueue(this.queueName, {
-        durable: true, // Survive RabbitMQ restarts
-        arguments: {
-          'x-message-ttl': 3600000, // 1 hour TTL for messages
-          'x-max-length': 10000 // Maximum queue length
-        }
+        durable: true // Only require durability
       });
 
       logger.info(`Connected to RabbitMQ at ${settings.rabbitmq.host}:${settings.rabbitmq.port}`);

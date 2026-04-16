@@ -20,6 +20,28 @@ services:
     networks:
       - task_queue_network
 
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    container_name: stock_worker_1
+    environment:
+      WORKER_ID: worker_1
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: admin
+      RABBITMQ_PASSWORD: admin123
+      RABBITMQ_QUEUE_NAME: stock_price_requests
+      RABBITMQ_RESULTS_QUEUE_NAME: stock_price_results
+      LOG_LEVEL: info
+      NODE_ENV: production
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - task_queue_network
+
 volumes:
   rabbitmq_data:
     driver: local

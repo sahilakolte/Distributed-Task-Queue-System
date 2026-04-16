@@ -19,6 +19,7 @@ const settings = {
     user: process.env.RABBITMQ_USER || 'admin',
     password: process.env.RABBITMQ_PASSWORD || 'admin123',
     queueName: process.env.RABBITMQ_QUEUE_NAME || 'stock_price_requests',
+    resultsQueueName: process.env.RABBITMQ_RESULTS_QUEUE_NAME || 'stock_price_results',
     
     // Connection URL
     get url() {
@@ -31,6 +32,7 @@ const settings = {
     numClients: parseInt(process.env.NUM_CLIENTS || '5', 10),
     requestInterval: parseInt(process.env.REQUEST_INTERVAL || '2000', 10), // milliseconds
     simulationDuration: parseInt(process.env.SIMULATION_DURATION || '60000', 10), // milliseconds
+    resultsLogFile: process.env.RESULTS_LOG_FILE || 'stock_prices.log',
   },
 
   // Available Stock Tickers

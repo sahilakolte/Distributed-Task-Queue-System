@@ -7,8 +7,16 @@
   "scripts": {
     "start:gateway": "node src/gateway/app.js",
     "start:clients": "node src/client/clientSimulator.js",
+    "start:worker": "node src/worker/stockWorker.js",
+    "start:results": "node src/client/resultsConsumer.js",
     "dev:gateway": "nodemon src/gateway/app.js",
     "dev:clients": "nodemon src/client/clientSimulator.js",
+    "dev:worker": "nodemon src/worker/stockWorker.js",
+    "dev:results": "nodemon src/client/resultsConsumer.js",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f worker",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [
