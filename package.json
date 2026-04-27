@@ -6,25 +6,21 @@
   "type": "module",
   "scripts": {
     "start:gateway": "node src/gateway/app.js",
+    "start:workers": "node src/worker/workerManager.js",
     "start:clients": "node src/client/clientSimulator.js",
-    "start:worker": "node src/worker/stockWorker.js",
     "start:results": "node src/client/resultsConsumer.js",
+    "start:worker": "node src/worker/stockWorker.js",
     "dev:gateway": "nodemon src/gateway/app.js",
+    "dev:workers": "nodemon src/worker/workerManager.js",
     "dev:clients": "nodemon src/client/clientSimulator.js",
-    "dev:worker": "nodemon src/worker/stockWorker.js",
     "dev:results": "nodemon src/client/resultsConsumer.js",
     "docker:build": "docker-compose build",
-    "docker:up": "docker-compose up -d",
+    "docker:up": "docker-compose up -d --scale worker=${NUM_WORKERS:-3}",
     "docker:down": "docker-compose down",
     "docker:logs": "docker-compose logs -f worker",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [
-    "task-queue",
-    "rabbitmq",
-    "distributed-systems",
-    "stock-prices"
-  ],
+  "keywords": ["task-queue", "rabbitmq", "distributed-systems", "stock-prices"],
   "author": "",
   "license": "MIT",
   "dependencies": {

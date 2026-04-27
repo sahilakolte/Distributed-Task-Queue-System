@@ -24,12 +24,12 @@ services:
     build:
       context: ./worker
       dockerfile: Dockerfile
-    container_name: stock_worker_finnhub_1
+    # Container name is intentionally omitted so Docker can create
+    # multiple instances (e.g. stock_worker_1, stock_worker_2 …).
     environment:
-      WORKER_ID: worker_finnhub_1
-      # Finnhub API Configuration
-      FINNHUB_API_KEY: ${FINNHUB_API_KEY}  
-      # RabbitMQ Configuration
+      # Each replica gets its own WORKER_ID via the compose service-slot index.
+      WORKER_ID: worker_python_{{.Task.Slot}}   # swarm syntax; see note below
+      FINNHUB_API_KEY: ${FINNHUB_API_KEY}
       RABBITMQ_HOST: rabbitmq
       RABBITMQ_PORT: 5672
       RABBITMQ_USER: admin
@@ -43,6 +43,8 @@ services:
     restart: unless-stopped
     networks:
       - task_queue_network
+    deploy:
+      replicas: ${NUM_WORKERS:-3}   # reads NUM_WORKERS from .env, defaults to 3
 
 volumes:
   rabbitmq_data:
