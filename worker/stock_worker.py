@@ -225,7 +225,7 @@ class StockWorker:
             ch.basic_ack(delivery_tag=method.delivery_tag)
             self.processed_count += 1
 
-            status = "✅" if price_data.get('success') else "❌"
+            status = "Success" if price_data.get('success') else "Error"
             price_str = f"${price_data.get('price', 'N/A')}" if price_data.get('success') else "FAILED"
 
             logger.info(
